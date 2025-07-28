@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>share-page</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            background-color: #f4f7fa;
+        }
+    </style>
+</head>
+<body>
+    <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+        <img src="./1.jpg" class="bg-img" style="height: 100%"/>
+        <button style="position: absolute; bottom: 10%; width: 50vw; height: 7vh; background-color: transparent; outline: none; border: none;" id="share-btn"></button>
+    </div>
+    <script>
+        window.onload = () => {
+            const shareBtn = document.getElementById("share-btn");
+            shareBtn.addEventListener("click", function() {
+                const useAgent = navigator.userAgent.toLowerCase()
+                // 是否为安卓设备
+                const isAndroid = /android/i.test(useAgent)
+                // 是否为ios设备
+                const isIOS = /iphone|ipad|ipod/i.test(useAgent)
+                // 尝试打开应用
+                window.location.href = 'diagnostics://open'
+
+                // 未安装应用时(超时未唤起), 则跳转到应用市场
+                setTimeout(() => {
+                    // 如果用户没跳出页面，大概率是点击了“取消”
+                    if (!document.hidden) {
+                        return
+                    }
+                    if (isIOS) {
+                        window.location.href = 'https://itunes.apple.com/cn/app/id6748522066'
+                    } else if (isAndroid) {
+                        // TODO: 安卓应用市场链接
+                        window.location.href = 'https://itunes.apple.com/cn/app/id6748522066'
+                    }
+                }, 2000)
+            })
+        }
+    </script>
+</body>
+</html>

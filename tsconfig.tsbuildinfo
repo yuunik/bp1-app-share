@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/apis/forumapi.ts","./src/pages/forum/index.tsx","./src/router/index.ts","./src/router/routes/index.tsx","./src/types/common.d.ts","./src/types/forum.d.ts","./src/utils/dataformattedutil.ts","./src/utils/dateutil.ts","./src/utils/request.ts"],"version":"5.8.3"}
