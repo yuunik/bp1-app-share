@@ -106,80 +106,71 @@ const Forum = () => {
                 </section>
               )}
               {/* 贴文图片 */}
-              {/*{forumInfo?.attachmentDtos &&*/}
-              {/*  forumInfo.attachmentDtos.length > 0 && (*/}
-              {/*    <section className="grid gap-8">*/}
-              {/*      /!* 图片 *!/*/}
-              {/*      {forumInfo?.attachmentDtos?.map((item, index) => {*/}
-              {/*        let colSpanClass = ''*/}
+              {forumInfo?.attachmentDtos &&
+                forumInfo.attachmentDtos.length > 0 && (
+                  <section className="w-full flex flex-col gap-12 mt-16">
+                    {/* 第一行：1张图片 */}
+                    {forumInfo.attachmentDtos.length >= 1 && (
+                      <div
+                        className="w-full h-257 bg-cover bg-center bg-no-repeat rounded-8"
+                        style={{
+                          backgroundImage: `url(${getFullFilePath(forumInfo.attachmentDtos[0].path)})`
+                        }}
+                      />
+                    )}
 
-              {/*        if (index === 0) {*/}
-              {/*          colSpanClass = 'col-span-4 w-full h-257' // 第一行占满*/}
-              {/*        } else if (index >= 1 && index <= 2) {*/}
-              {/*          colSpanClass = 'col-span-2' // 第二行两张图各占一半*/}
-              {/*        } else if (index >= 3 && index <= 5) {*/}
-              {/*          colSpanClass = 'col-span-1' // 第三行三张图各占1/3*/}
-              {/*        } else if (index >= 6 && index <= 9) {*/}
-              {/*          colSpanClass = 'col-span-1' // 第四行四张图各占1/4*/}
-              {/*        }*/}
-
-              {/*        return (*/}
-              {/*          <Image*/}
-              {/*            key={index}*/}
-              {/*            src={getFullFilePath(item.path)}*/}
-              {/*            preview={false}*/}
-              {/*            alt={`attachment-${index}`}*/}
-              {/*            className={`w-full h-auto object-cover rounded ${colSpanClass}`}*/}
-              {/*          />*/}
-              {/*        )*/}
-              {/*      })}*/}
-              {/*    </section>*/}
-              {/*  )}*/}
-              {forumInfo?.attachmentDtos?.length > 0 && (
-                <section className="flex flex-col gap-8">
-                  {(() => {
-                    const items = forumInfo.attachmentDtos!
-                    const groupedItems: Array<typeof items> = []
-
-                    // 分组：1个 / 2个 / 3个 / 最多4个一行
-                    for (let i = 0; i < items.length; ) {
-                      if (i === 0) {
-                        groupedItems.push(items.slice(i, i + 1))
-                        i += 1
-                      } else if (i === 1) {
-                        groupedItems.push(items.slice(i, i + 2))
-                        i += 2
-                      } else if (i === 3) {
-                        groupedItems.push(items.slice(i, i + 3))
-                        i += 3
-                      } else {
-                        groupedItems.push(items.slice(i, i + 4))
-                        i += 4
-                      }
-                    }
-
-                    return groupedItems.map((group, rowIndex) => {
-                      const gridCols = group.length
-                      return (
-                        <div
-                          key={rowIndex}
-                          className={`grid grid-cols-${gridCols} gap-4`}
-                        >
-                          {group.map((item, colIndex) => (
-                            <Image
-                              key={`${rowIndex}-${colIndex}`}
-                              src={getFullFilePath(item.path)}
-                              preview={false}
-                              alt={`attachment-${rowIndex}-${colIndex}`}
-                              className="aspect-square object-cover rounded"
+                    {/* 第二行：2张图片 */}
+                    {forumInfo.attachmentDtos.length >= 2 && (
+                      <div className="grid grid-cols-2 gap-12">
+                        {forumInfo.attachmentDtos
+                          .slice(1, 3)
+                          .map((item, index) => (
+                            <div 
+                              key={index + 1}
+                              className="w-full h-166 bg-cover bg-center bg-no-repeat rounded-8"
+                              style={{
+                                backgroundImage: `url(${getFullFilePath(item.path)})`
+                              }}
                             />
                           ))}
-                        </div>
-                      )
-                    })
-                  })()}
-                </section>
-              )}
+                      </div>
+                    )}
+
+                    {/* 第三行：3张图片 */}
+                    {forumInfo.attachmentDtos.length >= 4 && (
+                      <div className="grid grid-cols-3 gap-12">
+                        {forumInfo.attachmentDtos
+                          .slice(3, 6)
+                          .map((item, index) => (
+                            <div
+                              key={index + 3}
+                              className="w-full h-150 bg-cover bg-center bg-no-repeat rounded-8"
+                              style={{
+                                backgroundImage: `url(${getFullFilePath(item.path)})`
+                              }}
+                            />
+                          ))}
+                      </div>
+                    )}
+
+                    {/* 第四行：3张图片 */}
+                    {forumInfo.attachmentDtos.length >= 7 && (
+                      <div className="grid grid-cols-3 gap-12">
+                        {forumInfo.attachmentDtos
+                          .slice(6, 9)
+                          .map((item, index) => (
+                            <div
+                              key={index + 6}
+                              className="w-full h-150 bg-cover bg-center bg-no-repeat rounded-8"
+                              style={{
+                                backgroundImage: `url(${getFullFilePath(item.path)})`
+                              }}
+                            />
+                          ))}
+                      </div>
+                    )}
+                  </section>
+                )}
             </article>
           )}
         </div>
